@@ -1,4 +1,4 @@
-import { lazy, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 type NowPlayingData = {
     isPlaying: boolean;
@@ -114,7 +114,7 @@ export default function SpotifyNowPlaying() {
                 </div>   
             ) : (
                 <p className = "fragment-copy">
-                    not playing anything right now. that silence counts too
+                    not playing anything right now.
                 </p>
             )}
         </section>
