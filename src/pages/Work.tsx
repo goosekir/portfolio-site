@@ -31,17 +31,19 @@ const experience = [
 function Work() {
     return (
         <>
-        <section className="hero">
-              <p className="eyebrow">Los Angeles, CA</p>
-              <h1>
-                Zakir
-                <br />
-                <span>Rizvi.</span>
-              </h1>
-              <p className="intro">
-                Computer Science student at CSUN interested in software
-                development and games.
-              </p>
+            <section className="hero">
+                <p className="eyebrow">Los Angeles, CA</p>
+                <div className="hero-content">
+                    <h1>
+                        Zakir
+                        <br />
+                        <span>Rizvi.</span>
+                    </h1>
+                    <p className="intro">
+                        Computer Science student at CSUN interested in software
+                        development and games.
+                    </p>
+                </div>
             </section>
 
             <nav className="section-nav" aria-label="Work sections">
