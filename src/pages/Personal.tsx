@@ -1,6 +1,46 @@
 import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
+import FilmEntry from "../components/FilmEntry.tsx";
+import ReviewWindow from "../components/ReviewWindow.tsx";
+import { useState } from "react";
+
+type Film = {
+  id: string;
+  title: string;
+  director: string;
+  year: number;
+  review?: string;
+};
+
+const films: Film[] = [
+  {
+    id: "chungking-express",
+    title: "Chungking Express",
+    director: "Wong Kar-wai",
+    year: 1994,
+    review: "temp rvw test"
+  },
+
+  {
+    id: "i-saw-the-tv-glow",
+    title: "I Saw the TV Glow",
+    director: "Jane Schoenbrun",
+    year: 2024,
+  },
+  {
+    id: "all-that-jazz",
+    title: "All That Jazz",
+    director: "Bob Fosse",
+    year: 1979,
+  }
+];
 
 function Personal() {
+    const [selectedFilmId, setSelectedFilmId] = useState<string | null>(null);
+
+    const selectedFilm = films.find(
+      (film) => film.id === selectedFilmId
+    );
+
     return (
         <>
             <section className="hero">
@@ -33,16 +73,27 @@ function Personal() {
             <section className="section">
               <h2>Films</h2>
 
-              <div className="entry">
-                <h3>Chungking Express</h3>
-              </div>
-              <div className="entry">
-                <h3>The Truman Show</h3>
-              </div>
-              <div className="entry">
-                <h3>All That Jazz</h3>
-              </div>
+              {films.map((film) => (
+                <FilmEntry
+                    key = {film.id} 
+                    title = {film.title} 
+                    director = {film.director} 
+                    year = {film.year} 
+                    review = {film.review}
+                    onOpen = {film.review ? () => setSelectedFilmId(film.id) : undefined}
+                />
+              ))}
             </section>
+
+            {selectedFilm?.review && (
+              <ReviewWindow
+                title={selectedFilm.title}
+                director={selectedFilm.director}
+                year={selectedFilm.year}
+                review={selectedFilm.review}
+                onClose={() => setSelectedFilmId(null)}
+              />
+            )}
 
             <div className="music-section">
                 <SpotifyNowPlaying />

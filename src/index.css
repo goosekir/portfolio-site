@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&display=swap");
+
 :root {
   font-family: var(--font-body);
   color: var(--text);
@@ -11,9 +13,9 @@
   --muted:#606060;
   --line: #ccc;
   --surface: #ededed;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", serif;
   --font-body: Arial, Helvetica, sans-serif;
-  --font-system: "Courier New", monospace;
+  --font-system: "IBM Plex Mono", monospace;
 }
 
 * {
@@ -103,6 +105,14 @@ button {
   padding: 48px 0 64px;
 }
 
+.hero h1 {
+  font-family: var(--font-display);
+}
+
+.hero h1 span {
+  font-style: italic;
+}
+
 .hero-content {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -116,6 +126,7 @@ button {
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  font-family: var(--font-system);
 }
 
 h1 {
@@ -128,6 +139,7 @@ h1 {
 
 h1 span {
   color: var(--muted);
+  font-style: italic;
 }
 
 .intro {
@@ -229,6 +241,32 @@ h3 {
   font-size: clamp(30px, 5vw, 54px);
   font-weight: 400;
   letter-spacing: -1.5px;
+}
+
+.film-entry {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.film-entry h3 {
+  margin-bottom: 6px;
+}
+
+.film-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.review-window {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: min(360px, calc(100vw - 48px));
+  z-index: 10;
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
 
 /* Styles for your existing Spotify component */
