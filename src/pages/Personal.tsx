@@ -3,11 +3,13 @@ import FilmEntry from "../components/FilmEntry.tsx";
 import ReviewWindow from "../components/ReviewWindow.tsx";
 import { films } from "../data/films";
 import { useState } from "react";
+import { games } from "../data/games";
 
 function Personal() {
   const [selectedFilmId, setSelectedFilmId] = useState<string | null>(null);
-
   const selectedFilm = films.find((film) => film.id === selectedFilmId);
+
+  const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
 
   return (
     <>
@@ -26,11 +28,32 @@ function Personal() {
         <p className="section-copy">a few that mean a lot to me.</p>
 
         <div className="game-list">
-          {["NieR", "Kingdom Hearts", "Metal Gear", "Bloodborne"].map(
-            (game) => (
-              <h3 key={game}>{game}</h3>
-            ),
-          )}
+          {games.map((game) => (
+            <article key={game.id}>
+              <h3>{game.title}</h3>
+
+              <p>
+                {game.director} · {game.developer} · {game.year}
+              </p>
+
+              <button
+                type="button"
+                onClick={() =>
+                  selectedGameId === game.id
+                    ? setSelectedGameId(null)
+                    : setSelectedGameId(game.id)
+                }
+              >
+                {selectedGameId === game.id ? "Collapse" : "Expand"}
+              </button>
+
+              {selectedGameId === game.id && (
+                <div className="game-details">
+                  <p>{game.description}</p>
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </section>
 

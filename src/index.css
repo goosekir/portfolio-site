@@ -236,11 +236,26 @@ h3 {
 
 .game-list h3 {
   margin: 0;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
   font-size: clamp(30px, 5vw, 54px);
   font-weight: 400;
   letter-spacing: -1.5px;
+}
+
+.game-list article {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.game-list article p {
+  font-size: 14px;
+  margin-top: 8px; 
+  margin-bottom: 0px;
+  color: var(--muted)
+}
+
+.game-details p {
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .film-entry {
