@@ -10,6 +10,8 @@ function Personal() {
   const selectedFilm = films.find((film) => film.id === selectedFilmId);
 
   const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
+  const [scrapbookGameId, setScrapbookGameId] = useState<string | null>(null);
+  const scrapbookGame = games.find((game) => game.id === scrapbookGameId);
 
   return (
     <>
@@ -50,11 +52,28 @@ function Personal() {
               {selectedGameId === game.id && (
                 <div className="game-details">
                   <p>{game.description}</p>
+
+                  <button
+                    type="button"
+                    onClick={() => setScrapbookGameId(game.id)}
+                  >
+                    Open personal notes
+                  </button>
                 </div>
               )}
             </article>
           ))}
         </div>
+
+        {scrapbookGame && (
+          <div className="game-scrapbook">
+            <h2>{scrapbookGame.title}</h2>
+            <p>{scrapbookGame.description}</p>
+            <button type="button" onClick={() => setScrapbookGameId(null)}>
+              Close Scrapbook
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="section">

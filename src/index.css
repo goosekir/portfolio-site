@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=IM+Fell+English+SC&family=Teko:wght@600&display=swap");
 :root {
   font-family: var(--font-body);
   color: var(--text);
@@ -76,6 +75,67 @@ button {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.7px;
+  display: inline-block;
+  transition: opacity 0.25s ease;
+}
+
+.name:hover {
+  opacity: 0.7;
+}
+
+.site[data-shuffle="on"] .name:hover {
+  animation: name-shuffle 2s steps(1, end) infinite;
+}
+
+.site[data-shuffle="off"] .name:hover {
+  animation: none;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.shuffle-toggle {
+  display: inline-flex;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.shuffle-toggle:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes name-shuffle {
+  0%, 24.9% {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  25%, 49.9% {
+    font-family: "Cinzel Decorative", serif;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  50%, 74.9% {
+    font-family: "Teko", sans-serif;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  75%, 100% {
+    font-family: "IM Fell English SC", serif;
+    font-style: normal;
+    font-weight: 400;
+  }
 }
 
 .page-switch {
@@ -258,6 +318,13 @@ h3 {
   line-height: 1.7;
 }
 
+.game-details img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+}
+
 .film-entry {
   padding: 24px 0;
   border-top: 1px solid var(--line);
@@ -412,6 +479,7 @@ footer {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 24px;
   margin-top: 40px;
   font-size: 14px;

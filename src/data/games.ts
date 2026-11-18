@@ -5,6 +5,7 @@ export type Game = {
   developer: string;
   year: number;
   description: string;
+  image?: string;
 };
 
 export const games: Game[] = [
@@ -15,6 +16,7 @@ export const games: Game[] = [
     developer: "Cavia",
     year: 2010,
     description: "an excellent story about a father (or a brother) trying to save their sister (or their daughter) with both stories being canon",
+    image: "/images/games/nier.jpg",
   },
 
   {
