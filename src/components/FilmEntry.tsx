@@ -6,19 +6,26 @@ type FilmEntryProps = {
   onOpen?: () => void;
 };
 
-function FilmEntry ({ title, director, year, review, onOpen }: FilmEntryProps) {
+function FilmEntry({ title, director, year, onOpen }: FilmEntryProps) {
   return (
     <article className="film-entry">
-      <h3>{title}</h3>
-      <p className="role">Directed by {director} ({year})</p>
-      {review && (<span>Review available</span>)}
-      {onOpen && (
-        <button type="button" onClick={onOpen}>
-          Read review
-        </button>
-      )}
+      <div className="expandable-header">
+        <div className="expandable-info">
+          <h3>{title}</h3>
+          <p className="role">
+            Directed by {director} ({year})
+          </p>
+        </div>
+        {onOpen ? (
+          <button className="review-button" type="button" onClick={onOpen}>
+            read review
+          </button>
+        ) : (
+          <span className="review-status">not written yet</span>
+        )}
+      </div>
     </article>
   );
 }
 
-export default FilmEntry
+export default FilmEntry;

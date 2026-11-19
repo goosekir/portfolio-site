@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=IM+Fell+English+SC&family=Teko:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=IM+Fell+English&family=IM+Fell+English+SC&family=Noto+Serif:wght@400;500&family=Teko:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=La+Belle+Aurore&display=swap");
 :root {
   font-family: var(--font-body);
   color: var(--text);
@@ -484,6 +485,133 @@ footer {
   margin-top: 40px;
   font-size: 14px;
   color: var(--muted);
+}
+
+.notebook {
+  padding: 64px 0;
+}
+
+.notebook h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin-bottom: 20px;
+}
+
+.notebook > p {
+  color: var(--muted);
+  margin-bottom: 64px;
+}
+
+.notebook article {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.notebook-entry__header button {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.notebook-entry__info h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.notebook-entry__info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.notebook-entry__description {
+  max-width: 720px;
+  margin: 24px 0 0;
+  padding: 24px 32px 28px;
+
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: 0.01em;
+
+  color: #383832;
+  background-color: #f5f2e9;
+  border: 1px solid #d9d6cb;
+
+  background-image: linear-gradient(
+    to bottom,
+    transparent 32px,
+    #cbd4d1 32px,
+    #cbd4d1 33px,
+    transparent 33px
+  );
+
+  background-size: 100% 34px;
+  background-position: 0 20px;
+
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.04);
+}
+
+.expandable-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.expandable-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.expand-button, .review-button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.expand-button:hover, .review-button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.review-status {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+@keyframes note-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site[data-shuffle="on"] .notebook-entry__description {
+  animation: note-reveal 300ms ease-out both;
 }
 
 @media (max-width: 700px) {

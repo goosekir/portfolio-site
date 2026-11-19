@@ -1,6 +1,7 @@
 import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
 import FilmEntry from "../components/FilmEntry.tsx";
 import ReviewWindow from "../components/ReviewWindow.tsx";
+import ExpandButton from "../components/ExpandButton.tsx";
 import { films } from "../data/films";
 import { useState } from "react";
 import { games } from "../data/games";
@@ -32,23 +33,23 @@ function Personal() {
         <div className="game-list">
           {games.map((game) => (
             <article key={game.id}>
-              <h3>{game.title}</h3>
+              <div className="expandable-header">
+                <div className="expandable-info">
+                  <h3>{game.title}</h3>
+                  <p>
+                    {game.director} · {game.developer} · {game.year}
+                  </p>
+                </div>
 
-              <p>
-                {game.director} · {game.developer} · {game.year}
-              </p>
-
-              <button
-                type="button"
-                onClick={() =>
-                  selectedGameId === game.id
-                    ? setSelectedGameId(null)
-                    : setSelectedGameId(game.id)
-                }
-              >
-                {selectedGameId === game.id ? "Collapse" : "Expand"}
-              </button>
-
+                <ExpandButton
+                  expanded={selectedGameId === game.id}
+                  onClick={() =>
+                    selectedGameId === game.id
+                      ? setSelectedGameId(null)
+                      : setSelectedGameId(game.id)
+                  }
+                />
+              </div>
               {selectedGameId === game.id && (
                 <div className="game-details">
                   <p>{game.description}</p>

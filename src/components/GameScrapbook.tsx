@@ -5,12 +5,7 @@ type GameScrapbookProps = {
   onClose: () => void;
 };
 
-function GameScrapbook({
-  title,
-  description,
-  image,
-  onClose,
-}: GameScrapbookProps) {
+function GameScrapbook({ title, description, onClose }: GameScrapbookProps) {
   return (
     <section className="game-scrapbook">
       <h2>{title}</h2>
