@@ -2,6 +2,7 @@ import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
 import FilmEntry from "../components/FilmEntry.tsx";
 import ReviewWindow from "../components/ReviewWindow.tsx";
 import ExpandButton from "../components/ExpandButton.tsx";
+import FilmArchive from "../components/FilmArchive";
 import { films } from "../data/films";
 import { useState } from "react";
 import { games } from "../data/games";
@@ -101,6 +102,8 @@ function Personal() {
           onClose={() => setSelectedFilmId(null)}
         />
       )}
+
+      <FilmArchive />
 
       <div className="music-section">
         <SpotifyNowPlaying />
