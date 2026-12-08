@@ -372,6 +372,22 @@ h3 {
   padding: 20px 0;
 }
 
+.review-window__body--comparison {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-window__body--comparison del {
+  color: #b85c5c;
+  text-decoration: line-through;
+}
+
+.review-window__body--comparison ins {
+  color: #43845e;
+  background-color: rgba(67, 132, 94, 0.1);
+  text-decoration: none;
+}
+
 .review-window__body p {
   margin: 0;
   line-height: 1.6;

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import type { Change } from "diff";
 
 type ReviewWindowProps = {
   title: string;
@@ -6,6 +7,8 @@ type ReviewWindowProps = {
   year: number;
   review: string;
   onClose: () => void;
+  children?: ReactNode;
+  differences?: Change[];
 };
 
 function ReviewWindow({
@@ -14,6 +17,8 @@ function ReviewWindow({
   year,
   review,
   onClose,
+  children,
+  differences,
 }: ReviewWindowProps) {
   const [mode, setMode] = useState<"compact" | "expanded" | "full">("compact");
   const words = review.trim().split(/\s+/);
@@ -47,6 +52,8 @@ function ReviewWindow({
     buttonLabel = "Collapse";
   }
 
+  const isComparing = differences && differences.length > 0;
+
   return (
     <section className={`review-window review-window--${mode}`}>
       <div className="review-window__header">
@@ -56,11 +63,28 @@ function ReviewWindow({
         </p>
       </div>
 
-      <div className="review-window__body">
-        {paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+      {children}
+
+      <div
+        className={`review-window__body ${isComparing ? "review-window__body--comparison" : ""}`}
+      >
+        {isComparing
+          ? differences.map((part, index) => {
+              if (part.removed) {
+                return <del key={index}>{part.value}</del>;
+              }
+
+              if (part.added) {
+                return <ins key={index}>{part.value}</ins>;
+              }
+
+              return <span key={index}>{part.value}</span>;
+            })
+          : paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
       </div>
+
       <div className="review-window__footer">
         <button type="button" onClick={onClose}>
           Close
