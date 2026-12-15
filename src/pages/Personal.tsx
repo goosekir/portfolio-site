@@ -1,15 +1,31 @@
+import { useState } from "react";
+import { useFilmReviews } from "../hooks/useFilmReviews";
 import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
 import FilmEntry from "../components/FilmEntry.tsx";
-import ReviewWindow from "../components/ReviewWindow.tsx";
+import FilmHistoryReader from "../components/FilmHistoryReader.tsx";
 import ExpandButton from "../components/ExpandButton.tsx";
 import FilmArchive from "../components/FilmArchive";
-import { films } from "../data/films";
-import { useState } from "react";
+import { featuredFilms } from "../data/films";
+import type { FilmHistory } from "../data/filmReviews";
 import { games } from "../data/games";
 
 function Personal() {
-  const [selectedFilmId, setSelectedFilmId] = useState<string | null>(null);
-  const selectedFilm = films.find((film) => film.id === selectedFilmId);
+  const { reviews, groupedFilms } = useFilmReviews();
+
+  const featuredFilmHistories = featuredFilms
+    .map((featuredFilm) => {
+      const history = groupedFilms.find(
+        (film) =>
+          film.title === featuredFilm.title && film.year === featuredFilm.year,
+      );
+      return { id: featuredFilm.id, history };
+    })
+    .filter(
+      (film): film is { id: string; history: FilmHistory } =>
+        film.history !== undefined,
+    );
+
+  const [selectedFilm, setSelectedFilm] = useState<FilmHistory | null>(null);
 
   const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
   const [scrapbookGameId, setScrapbookGameId] = useState<string | null>(null);
@@ -81,29 +97,31 @@ function Personal() {
       <section className="section">
         <h2>Films</h2>
 
-        {films.map((film) => (
+        {featuredFilmHistories.map((film) => (
           <FilmEntry
             key={film.id}
-            title={film.title}
-            director={film.director}
-            year={film.year}
-            review={film.review}
-            onOpen={film.review ? () => setSelectedFilmId(film.id) : undefined}
+            title={film.history.title}
+            director={film.history.director}
+            year={film.history.year}
+            review={film.history.reviews[0].text}
+            onOpen={() => setSelectedFilm(film.history)}
           />
         ))}
       </section>
 
-      {selectedFilm?.review && (
-        <ReviewWindow
-          title={selectedFilm.title}
-          director={selectedFilm.director}
-          year={selectedFilm.year}
-          review={selectedFilm.review}
-          onClose={() => setSelectedFilmId(null)}
+      {selectedFilm && (
+        <FilmHistoryReader
+          key={`${selectedFilm.title} (${selectedFilm.year})`}
+          film={selectedFilm}
+          onClose={() => setSelectedFilm(null)}
         />
       )}
 
-      <FilmArchive />
+      <FilmArchive
+        reviews={reviews}
+        groupedFilms={groupedFilms}
+        onOpenFilm={setSelectedFilm}
+      />
 
       <div className="music-section">
         <SpotifyNowPlaying />

@@ -1,35 +1,17 @@
-import { useState, useEffect } from "react";
-import ReviewWindow from "./ReviewWindow";
-import { diffWordsWithSpace } from "diff";
+import { useState } from "react";
+import { type FilmReview, type FilmHistory } from "../data/filmReviews";
 
-type FilmReview = {
-  title: string;
-  director: string;
-  year: number;
-  rating: number;
-  date: string;
-  url: string;
-  text: string;
-};
-
-type FilmHistory = {
-  title: string;
-  director: string;
-  year: number;
+type FilmArchiveProps = {
   reviews: FilmReview[];
+  groupedFilms: FilmHistory[];
+  onOpenFilm: (film: FilmHistory) => void;
 };
 
 type SortOption = "recent" | "rating" | "alphabetical" | "newest" | "oldest";
 type RatingFilter = "all" | number;
 
-function FilmArchive() {
+function FilmArchive({ reviews, groupedFilms, onOpenFilm }: FilmArchiveProps) {
   /*state var*/
-  const [reviews, setReviews] = useState<FilmReview[]>([]);
-  const [selectedFilm, setSelectedFilm] = useState<FilmHistory | null>(null);
-  const [selectedReviewIndex, setSelectedReviewIndex] = useState(0);
-
-  const [compareMode, setCompareMode] = useState(false);
-
   const [searchQuery, setSearchQuery] = useState("");
 
   const [sortOption, setSortOption] = useState<SortOption>("recent");
@@ -40,20 +22,6 @@ function FilmArchive() {
   const [currentPage, setCurrentPage] = useState(1);
   const filmsPerPage = 12;
 
-  const [compareReviewIndex, setCompareReviewIndex] = useState<number | null>(
-    null,
-  );
-
-  // 1. Fetch the data
-  useEffect(() => {
-    fetch("/data/letterboxd-reviews.json")
-      .then((response) => response.json())
-      .then((data: FilmReview[]) => {
-        setReviews(data);
-      });
-  }, []);
-
-  const groupedFilms = groupReviews(reviews);
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredFilms = groupedFilms.filter((film) => {
     const matchesSearch =
@@ -89,27 +57,6 @@ function FilmArchive() {
 
   const paginatedFilms = sortedFilms.slice(startIndex, endIndex);
 
-  const selectedReview = selectedFilm
-    ? selectedFilm.reviews[selectedReviewIndex]
-    : null;
-  const comparisonReview =
-    selectedFilm && compareReviewIndex !== null
-      ? selectedFilm.reviews[compareReviewIndex]
-      : null;
-
-  const olderReview =
-    selectedReviewIndex > (compareReviewIndex ?? 0)
-      ? selectedReview
-      : comparisonReview;
-  const newerReview =
-    selectedReviewIndex > (compareReviewIndex ?? 0)
-      ? comparisonReview
-      : selectedReview;
-  const reviewDifferences =
-    compareMode && olderReview && newerReview
-      ? diffWordsWithSpace(olderReview.text, newerReview.text)
-      : [];
-
   // 2. Display the data
   return (
     <section className="film-archive">
@@ -121,13 +68,7 @@ function FilmArchive() {
         {paginatedFilms.map((film) => (
           <article key={`${film.title} (${film.year})`}>
             <h3>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedFilm(film);
-                  setSelectedReviewIndex(0);
-                }}
-              >
+              <button type="button" onClick={() => onOpenFilm(film)}>
                 {film.title} ({film.year})
               </button>
             </h3>
@@ -163,61 +104,6 @@ function FilmArchive() {
             Next
           </button>
         </div>
-      )}
-
-      {selectedReview && (
-        <ReviewWindow
-          title={selectedReview.title}
-          director={selectedReview.director}
-          year={selectedReview.year}
-          review={selectedReview.text}
-          onClose={() => setSelectedFilm(null)}
-          differences={reviewDifferences}
-        >
-          {selectedFilm && selectedFilm.reviews.length > 1 && (
-            <div className="review-history">
-              <h3>review history.</h3>
-              {selectedFilm.reviews.map((review, index) => (
-                <button
-                  key={review.url}
-                  type="button"
-                  onClick={() => {
-                    setSelectedReviewIndex(index);
-                    setCompareMode(false);
-                    setCompareReviewIndex(null);
-                  }}
-                  aria-pressed={selectedReviewIndex === index}
-                >
-                  {review.date} {review.rating}/5
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setCompareMode(!compareMode)}
-                aria-pressed={compareMode}
-              >
-                {compareMode ? "Exit Comparison" : "Compare reviews"}
-              </button>
-
-              {compareMode && (
-                <div className="compare-selector">
-                  <p>Compare with:</p>
-                  {selectedFilm.reviews.map((review, index) => (
-                    <button
-                      key={review.url}
-                      type="button"
-                      onClick={() => setCompareReviewIndex(index)}
-                      aria-pressed={compareReviewIndex === index}
-                      disabled={index === selectedReviewIndex}
-                    >
-                      {review.date} {review.rating}/5
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </ReviewWindow>
       )}
 
       <input
@@ -273,32 +159,6 @@ function FilmArchive() {
       </select>
     </section>
   );
-}
-
-function groupReviews(reviews: FilmReview[]): FilmHistory[] {
-  const groups: Record<string, FilmHistory> = {};
-  for (const review of reviews) {
-    const filmKey = `${review.title} (${review.year})`;
-
-    if (!groups[filmKey]) {
-      groups[filmKey] = {
-        title: review.title,
-        director: review.director,
-        year: review.year,
-        reviews: [],
-      };
-    }
-
-    groups[filmKey].reviews.push(review);
-  }
-
-  const films = Object.values(groups);
-
-  for (const film of films) {
-    film.reviews.sort((a, b) => b.date.localeCompare(a.date));
-  }
-
-  return films;
 }
 
 export default FilmArchive;
