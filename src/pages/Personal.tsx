@@ -7,6 +7,7 @@ import ExpandButton from "../components/ExpandButton.tsx";
 import FilmArchive from "../components/FilmArchive";
 import { featuredFilms } from "../data/films";
 import type { FilmHistory } from "../data/filmReviews";
+import ArtworkPicker from "../components/ArtworkPicker.tsx";
 import { games } from "../data/games";
 
 function Personal() {
@@ -122,6 +123,8 @@ function Personal() {
         groupedFilms={groupedFilms}
         onOpenFilm={setSelectedFilm}
       />
+
+      <ArtworkPicker />
 
       <div className="music-section">
         <SpotifyNowPlaying />
