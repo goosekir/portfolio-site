@@ -442,6 +442,24 @@ h3 {
   display: block;
 }
 
+.artwork-option {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.artwork-option:hover {
+  border-color: #999;
+}
+
+.artwork-option[aria-pressed="true"] {
+  border-color: #43845e;
+}
+
 /* Styles for your existing Spotify component */
 .music-section {
   margin-top: 64px;
